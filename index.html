@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For You ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: #fbf9f3;
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #4a0d16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 16px;
+    }
+
+    /* Main Vintage Frame Card with gb.jpeg Background */
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 820px;
+      min-height: 520px;
+      background-color: #fdfbf7;
+      background-image: url('gb.jpeg');
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border-radius: 18px;
+      padding: 60px 45px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 18px 45px rgba(107, 13, 26, 0.16);
+      overflow: hidden;
+    }
+
+    /* Screen Transitions */
+    .screen {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 560px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Sticker Image Styling */
+    .sticker-img {
+      width: 125px;
+      height: 125px;
+      object-fit: contain;
+      margin-bottom: 14px;
+      border-radius: 12px;
+      mix-blend-mode: multiply;
+      transition: transform 0.3s ease;
+    }
+
+    .sticker-img:hover {
+      transform: scale(1.06);
+    }
+
+    /* Typography */
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: #5e0b16;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+
+    .script-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3.3rem;
+      font-weight: 400;
+      color: #6c0d1a;
+      line-height: 1.15;
+      margin-bottom: 22px;
+    }
+
+    p.subtitle {
+      font-size: 1.05rem;
+      color: #4f1c24;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      color: #fff;
+      background: linear-gradient(180deg, #9b182a 0%, #680b18 100%);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 30px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(104, 11, 24, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 9px 18px rgba(104, 11, 24, 0.42);
+      background: linear-gradient(180deg, #b01d31 0%, #7a0d1c 100%);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    /* Floating Hearts on Celebration Screen */
+    .celebration-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .pulse-heart {
+      color: #9b182a;
+      font-size: 22px;
+      animation: pulse 1.3s infinite ease-in-out;
+    }
+
+    .pulse-heart:nth-child(2) { animation-delay: 0.2s; font-size: 28px; }
+    .pulse-heart:nth-child(4) { animation-delay: 0.4s; font-size: 26px; }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.22); }
+    }
+
+    /* Final Letter Screen (Frosted / Translucent Overlay) */
+    .letter-screen {
+      max-width: 620px;
+      background: rgba(253, 251, 247, 0.86);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: 0 8px 25px rgba(94, 11, 22, 0.08);
+    }
+
+    .letter-salutation {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: #5e0b16;
+      margin-bottom: 16px;
+    }
+
+    .letter-body {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 0.98rem;
+      line-height: 1.72;
+      color: #3d0c13;
+      text-align: center;
+    }
+
+    .letter-body p {
+      margin-bottom: 14px;
+    }
+
+    .letter-signoff {
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #5e0b16;
+      line-height: 1.5;
+    }
+
+    /* Mobile Adjustments */
+    @media (max-width: 600px) {
+      .card {
+        padding: 75px 22px 85px;
+        min-height: 560px;
+        background-size: cover;
+      }
+      .sticker-img {
+        width: 105px;
+        height: 105px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      .script-title {
+        font-size: 2.6rem;
+      }
+      .letter-screen {
+        padding: 18px 14px;
+      }
+      .letter-body {
+        font-size: 0.92rem;
+        line-height: 1.65;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- SCREEN 1: Intro (g1.jpeg) -->
+    <div id="screen-intro" class="screen active">
+      <img src="g1.jpeg" alt="Cute Cat" class="sticker-img" />
+      <h1>Heyy!</h1>
+      <p class="subtitle">I made something for you<br>Do you want to see?</p>
+      <div class="btn-row">
+        <button class="btn" onclick="showScreen('screen-proposal')">YES</button>
+        <button class="btn" onclick="showScreen('screen-no-1')">NO</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: If NO on Screen 1 ("HOW DARE YOU!?") (g2.jpeg) -->
+    <div id="screen-no-1" class="screen">
+      <img src="g2.jpeg" alt="How Dare You Cat" class="sticker-img" />
+      <h1>HOW DARE YOU!?</h1>
+      <p class="subtitle" style="margin-bottom: 18px;">Go back and click YES right now!</p>
+      <div class="btn-row">
+        <button class="btn" onclick="showScreen('screen-intro')">GO BACK!</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: The Proposal -->
+    <div id="screen-proposal" class="screen">
+      <div class="script-title">Will you be my<br>Girlfriend?</div>
+      <div class="btn-row">
+        <button class="btn" onclick="showScreen('screen-yes')">Of course!</button>
+        <button class="btn" onclick="showScreen('screen-no-2')">NOPE</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 4: If NOPE on Proposal ("Did you just say NO?") (g4.jpeg) -->
+    <div id="screen-no-2" class="screen">
+      <img src="g4.jpeg" alt="Did you just say NO Cat" class="sticker-img" />
+      <h1>Did you just say NO?</h1>
+      <p class="subtitle" style="margin-bottom: 18px;">Wrong button! Try again...</p>
+      <div class="btn-row">
+        <button class="btn" onclick="showScreen('screen-proposal')">GO BACK!</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 5: She Says YES ("Cheers to our LOVE!") (g5.jpeg) -->
+    <div id="screen-yes" class="screen">
+      <div class="celebration-wrap">
+        <span class="pulse-heart">♥</span>
+        <span class="pulse-heart">♥</span>
+        <img src="g5.jpeg" alt="Cheers to our love Cat" class="sticker-img" style="margin-bottom: 0;" />
+        <span class="pulse-heart">♥</span>
+        <span class="pulse-heart">♥</span>
+      </div>
+      <h1>Cheers to our LOVE! 🥂</h1>
+      <p class="subtitle">Wait! There is more &lt;3</p>
+      <div class="btn-row">
+        <button class="btn" onclick="showScreen('screen-letter')">Open Letter 💌</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 6: Your Custom Love Letter -->
+    <div id="screen-letter" class="screen letter-screen">
+      <div class="letter-salutation">My Love,</div>
+      <div class="letter-body">
+        <p>Yeh letter likhte waqt hamare haath thode kaamp rahe hain, kyunki aaj hum koi badi baat nahi, bas woh sab kehne baithe hain jo hum kabhi kisi se keh nahi paaye.</p>
+
+        <p>Pata nahi kab aur kaise, par tum hamari zindagi ka itna zaroori hissa ban gayi ho ki ab jab bhi koi acchi baat hoti hai ya dil thoda bhaari hota hai, toh sabse pehle tumhara khayal aata hai. Tumhari chhoti chhoti baatein, tumhari awaaz, aur tumhare hone ka ehsaas, yeh sab hamare liye ek aisi jagah ban gaya hai jahan aake dil ko lagta hai sab theek hai.</p>
+
+        <p>Hum koi perfect insaan nahi hain, aur na hi hamare paas duniya bhar ki saari khushiyan hain. Par hum yeh waada zaroor kar sakte hain ki jab tak hum hain, tumhe kabhi akela mehsoos nahi hone denge. Tumhare aansuon ke peeche ki wajah kabhi nahi banenge, koshish hamesha yahi rahegi ki unhe pochhne ke liye sabse pehle hum khade rahen.</p>
+
+        <p>Mujhe dar is baat ka lagta hai ki kahin yeh sab keh kar hum woh chhoti si dosti ya baat-cheet bhi na kho de jo aaj hamare paas hai, par chup reh kar tumhe khote dekhne se zyada mushkil kuch nahi laga.</p>
+      </div>
+      <div class="letter-signoff">
+        Forever yours,<br>
+        With all my love 💕
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function showScreen(screenId) {
+      const screens = document.querySelectorAll('.screen');
+      screens.forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+    }
+  </script>
+
+</body>
+</html>
